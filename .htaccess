@@ -1,0 +1,15 @@
+# Redirect unauthenticated users on every PHP request (except public pages in auth.php)
+<IfModule mod_php.c>
+    php_value auto_prepend_file "auth.php"
+</IfModule>
+<IfModule mod_php8.c>
+    php_value auto_prepend_file "auth.php"
+</IfModule>
+<IfModule mod_php7.c>
+    php_value auto_prepend_file "auth.php"
+</IfModule>
+
+# Block direct access to environment files
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
